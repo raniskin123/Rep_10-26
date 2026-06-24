@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>CSRF Comments — исправлено</title>
+<style>body{font-family:system-ui;margin:0;background:#f8f9fa}.container{max-width:900px;margin:0 auto;padding:20px}</style></head>
+<body><div class="container"><h1>CSRF Comments — исправлено</h1>
+<h2>{{ article.title }}</h2>
+<p>Форма защищена CSRF-токеном: <code>{% csrf_token %}</code>.</p>
+<form method="post">{% csrf_token %}<input name="text" placeholder="Комментарий"><button>Отправить</button></form>
+<ul>{% for c in comments %}<li>{{ c.text }}</li>{% empty %}<li>Комментариев пока нет.</li>{% endfor %}</ul>
+</div></body></html>
